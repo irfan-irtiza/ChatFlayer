@@ -1,0 +1,23 @@
+node_modules/
+build/
+dist/
+coverage/
+.DS_Store
+*.log
+.env*
+!.env.example
+
+# Added security, backups & local tooling exclusions
+.firebase/
+.aistudio/
+scratch/
+firebase-export-backup-*.json
+*backup*.json
+*.bak
+*.pem
+*.key
+*.keystore
+*.jks
+*.p12
+*.pfx
+.spootify-account-state.json

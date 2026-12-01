@@ -1,0 +1,424 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  html, body, #root {
+    touch-action: pan-x pan-y;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  /* Explicitly allow 2-finger pinch zoom on photos, videos, and story posting canvas */
+  [data-allow-zoom="true"],
+  .allow-zoom,
+  .media-zoomable,
+  .story-canvas,
+  #story-preview-container,
+  .media-viewer-content {
+    touch-action: pinch-zoom pan-x pan-y;
+  }
+
+  body {
+    @apply antialiased selection:bg-white/25 selection:text-white font-sans overflow-hidden bg-black text-white;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+
+  button {
+    @apply cursor-pointer select-none transition-all duration-150 ease-[cubic-bezier(0.16,1,0.3,1)] active:scale-[0.97] disabled:opacity-45 disabled:pointer-events-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/60 focus-visible:ring-offset-1 dark:focus-visible:ring-offset-black;
+  }
+}
+
+@layer components {
+  /* High-Contrast Monochrome Primary CTA Button (Pure White on Dark / Pure Black on Light) */
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 whitespace-nowrap shrink-0 rounded-full px-4 py-2.5 text-xs sm:text-sm font-semibold text-white bg-black hover:bg-zinc-800 dark:text-black dark:bg-white dark:hover:bg-zinc-200 active:scale-[0.97] shadow-[0_2px_8px_rgba(0,0,0,0.25)] border border-black dark:border-white;
+  }
+
+  /* Tactile Monochrome Secondary Surface Button */
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-1.5 whitespace-nowrap shrink-0 rounded-full px-3.5 py-2 text-xs sm:text-sm font-semibold text-zinc-800 dark:text-zinc-100 bg-zinc-100 dark:bg-[#161618] hover:bg-zinc-200 dark:hover:bg-[#222226] border border-zinc-300/90 dark:border-zinc-800 shadow-2xs;
+  }
+
+  /* Monochrome Glass Tonal Button */
+  .btn-tonal {
+    @apply inline-flex items-center justify-center gap-1.5 whitespace-nowrap shrink-0 rounded-full px-3 py-1.5 text-xs font-semibold text-zinc-900 dark:text-white bg-black/6 hover:bg-black/12 dark:bg-white/10 dark:hover:bg-white/18 border border-black/12 dark:border-white/15;
+  }
+
+  /* Danger / Destructive Button */
+  .btn-danger {
+    @apply inline-flex items-center justify-center gap-1.5 whitespace-nowrap shrink-0 rounded-full px-3.5 py-2 text-xs sm:text-sm font-semibold text-rose-600 dark:text-rose-400 bg-rose-500/10 hover:bg-rose-500/20 border border-rose-500/25;
+  }
+
+  /* Responsive Icon Action Button */
+  .btn-icon {
+    @apply inline-flex items-center justify-center shrink-0 w-9 h-9 sm:w-9.5 sm:h-9.5 rounded-full text-zinc-600 dark:text-zinc-400 hover:text-black dark:hover:text-white hover:bg-zinc-200/75 dark:hover:bg-white/10 active:bg-zinc-300/60 dark:active:bg-white/15;
+  }
+
+  /* Compact Icon Button (for toolbars / drawers / cards) */
+  .btn-icon-sm {
+    @apply inline-flex items-center justify-center shrink-0 w-8 h-8 rounded-full text-zinc-500 dark:text-zinc-400 hover:text-black dark:hover:text-white hover:bg-zinc-200/70 dark:hover:bg-white/10;
+  }
+
+  /* Segmented Control Track */
+  .segmented-track {
+    @apply flex items-center gap-1 p-1 rounded-full bg-zinc-100 dark:bg-[#141416] border border-zinc-200/80 dark:border-zinc-800/90;
+  }
+
+  /* Segmented Tab Item */
+  .segmented-tab {
+    @apply inline-flex items-center justify-center gap-1.5 whitespace-nowrap shrink-0 px-3 py-1.5 rounded-full text-[11px] font-semibold text-zinc-500 dark:text-zinc-400 hover:text-black dark:hover:text-white hover:bg-white/50 dark:hover:bg-white/5;
+  }
+
+  .segmented-tab-active {
+    @apply bg-black text-white dark:bg-white dark:text-black shadow-xs border border-black/10 dark:border-white;
+  }
+
+  /* Subtle Pill Action Chip (Interactive Only) */
+  .btn-chip {
+    @apply inline-flex items-center gap-1.5 whitespace-nowrap shrink-0 px-3 py-1 rounded-full text-[11px] font-medium text-zinc-800 dark:text-zinc-200 bg-white dark:bg-[#18181B] hover:bg-zinc-100 dark:hover:bg-[#27272A] border border-zinc-200 dark:border-zinc-800 shadow-2xs;
+  }
+}
+
+/* Custom sleek monochrome scrollbars */
+::-webkit-scrollbar {
+  width: 4px;
+  height: 4px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(161, 161, 170, 0.25);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(161, 161, 170, 0.45);
+}
+
+/* Monochrome Editorial Chat Canvas */
+.chatflare-canvas-light,
+.whatsapp-canvas-light {
+  background-color: #F4F4F5;
+  background-image: radial-gradient(rgba(0, 0, 0, 0.045) 1px, transparent 0),
+                    radial-gradient(rgba(0, 0, 0, 0.03) 1px, transparent 0);
+  background-size: 28px 28px;
+  background-position: 0 0, 14px 14px;
+}
+
+.dark .chatflare-canvas-light,
+.dark .whatsapp-canvas-light,
+.chatflare-canvas-dark,
+.whatsapp-canvas-dark {
+  background-color: #09090B;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 0),
+                    radial-gradient(rgba(255, 255, 255, 0.02) 1px, transparent 0);
+  background-size: 28px 28px;
+  background-position: 0 0, 14px 14px;
+}
+
+/* Editorial Monochrome Image Filter Utility */
+.editorial-bw {
+  filter: grayscale(100%) contrast(1.08);
+}
+
+@keyframes floatReaction {
+  0% {
+    transform: translateY(0) scale(0.6);
+    opacity: 0.95;
+  }
+  50% {
+    transform: translateY(-70px) scale(1.2);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(-160px) scale(0.9);
+    opacity: 0;
+  }
+}
+
+.animate-float-reaction {
+  animation: floatReaction 1.8s ease-out forwards;
+}
+
+/* Floating reaction bursts */
+@keyframes igFloatBurst {
+  0% {
+    transform: translate(0, 0) scale(0.5) rotate(0deg);
+    opacity: 0;
+  }
+  15% {
+    transform: translate(var(--dx-1, -8px), -40px) scale(1.3) rotate(var(--rot-1, -10deg));
+    opacity: 1;
+  }
+  45% {
+    transform: translate(var(--dx-2, 12px), -120px) scale(1.15) rotate(var(--rot-2, 8deg));
+    opacity: 0.95;
+  }
+  80% {
+    transform: translate(var(--dx-3, -6px), -220px) scale(1) rotate(var(--rot-3, -4deg));
+    opacity: 0.75;
+  }
+  100% {
+    transform: translate(var(--dx-4, 4px), -310px) scale(0.85) rotate(var(--rot-4, 2deg));
+    opacity: 0;
+  }
+}
+
+.animate-ig-float {
+  animation: igFloatBurst 2s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+}
+
+@keyframes igHeartPop {
+  0% {
+    transform: scale(1);
+  }
+  40% {
+    transform: scale(1.45);
+  }
+  75% {
+    transform: scale(0.9);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.animate-heart-pop {
+  animation: igHeartPop 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+/* ========================================================================= */
+/* IRFAN GLOBALCHAT ORIGINAL AUTHENTIC STYLING                               */
+/* ========================================================================= */
+.constant-logo {
+  font-family: 'Orbitron', sans-serif !important;
+  letter-spacing: 4px;
+  background: #ffffff;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 12px;
+  background: rgba(255, 255, 255, 0.18);
+  backdrop-filter: blur(12px);
+  border-radius: 50px;
+  font-size: 10px;
+  font-weight: 800;
+  height: 26px;
+}
+
+.pulse-dot {
+  width: 7px;
+  height: 7px;
+  background: #10b981;
+  border-radius: 50%;
+  position: relative;
+  display: inline-block;
+  flex-shrink: 0;
+}
+
+.pulse-dot::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: inherit;
+  animation: pulse-ring 2s infinite;
+}
+
+@keyframes pulse-ring {
+  0% { transform: scale(0.7); opacity: 1; }
+  100% { transform: scale(2.5); opacity: 0; }
+}
+
+.bubble-me, .bubble-them {
+  position: relative;
+  margin-bottom: 8px;
+  padding: 10px 14px 24px 14px;
+  min-width: 90px;
+  display: flex;
+  flex-direction: column;
+  cursor: pointer;
+  user-select: none;
+  transition: transform 0.1s linear !important;
+}
+
+.bubble-me {
+  background: var(--gradient);
+  background-image: var(--texture), var(--gradient);
+  background-size: var(--tex-size, auto), auto;
+  background-blend-mode: var(--tex-blend, normal);
+  color: white;
+  border-radius: 18px 18px 4px 18px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+}
+
+.bubble-them {
+  background: #ffffff;
+  color: #000000;
+  border-radius: 4px 18px 18px 18px;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.05);
+}
+
+.dark .bubble-them {
+  background-color: #21262d !important;
+  border: 1px solid #30363d !important;
+  color: #ffffff !important;
+}
+
+.b-text {
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.4;
+  word-break: break-word;
+  white-space: pre-wrap;
+}
+
+.msg-meta {
+  position: absolute;
+  bottom: 5px;
+  right: 10px;
+  display: flex;
+  align-items: center;
+  gap: 3px;
+}
+
+.time-text {
+  font-size: 10px;
+  font-weight: 800;
+  opacity: 0.8;
+}
+
+.read-receipt {
+  display: flex;
+  align-items: center;
+  margin-left: 3px;
+}
+
+.tick-blue {
+  color: #34b7f1;
+}
+
+.input-grey {
+  background-color: #475569;
+  border: 1px solid #334155;
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+  overflow: hidden;
+  transition: all 0.25s;
+}
+
+.input-grey:focus-within {
+  border-color: var(--primary);
+  box-shadow: 0 0 16px rgba(0, 132, 255, 0.25);
+}
+
+.theme-dot {
+  width: 32px;
+  height: 32px;
+  border-radius: 10px;
+  cursor: pointer;
+  border: 2px solid rgba(255, 255, 255, 0.15);
+  background-size: cover !important;
+  transition: transform 0.15s ease, border-color 0.15s ease;
+}
+
+.theme-dot:hover {
+  transform: scale(1.15);
+  border-color: white;
+}
+
+.msg-container {
+  transform: translateY(8px);
+  opacity: 0;
+  animation: msg-slide 0.3s cubic-bezier(0.23, 1, 0.32, 1) forwards;
+  position: relative;
+}
+
+@keyframes msg-slide {
+  to { transform: translateY(0); opacity: 1; }
+}
+
+.msg-blurred {
+  filter: blur(10px) grayscale(1);
+  opacity: 0.12;
+  transform: scale(0.92);
+  pointer-events: none;
+}
+
+.reply-box {
+  background: rgba(0, 0, 0, 0.08);
+  border-left: 3.5px solid var(--primary);
+  padding: 6px 10px;
+  border-radius: 6px;
+  margin-bottom: 6px;
+  font-size: 11px;
+}
+
+.dark .reply-box {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+/* Anti-Screenshot and Privacy Shield styles */
+@media print {
+  .screenshot-blocked-active,
+  .screenshot-protected-area {
+    display: none !important;
+    visibility: hidden !important;
+  }
+}
+
+.screenshot-protected-area {
+  -webkit-user-select: none !important;
+  -moz-user-select: none !important;
+  -ms-user-select: none !important;
+  user-select: none !important;
+  -webkit-touch-callout: none !important;
+}
+
+.screenshot-protected-area img {
+  -webkit-user-drag: none !important;
+  user-drag: none !important;
+}
+
+/* Signature Bouncing Wave Typing Dots */
+@keyframes typing-wave-anim {
+  0%, 60%, 100% {
+    transform: translateY(0);
+    opacity: 0.35;
+  }
+  30% {
+    transform: translateY(-5px);
+    opacity: 1;
+  }
+}
+
+.typing-dot-1 {
+  animation: typing-wave-anim 1.25s infinite ease-in-out;
+  animation-delay: 0s;
+}
+
+.typing-dot-2 {
+  animation: typing-wave-anim 1.25s infinite ease-in-out;
+  animation-delay: 0.18s;
+}
+
+.typing-dot-3 {
+  animation: typing-wave-anim 1.25s infinite ease-in-out;
+  animation-delay: 0.36s;
+}
+
+/* ChatFlayer Luxury Loading Progress Beam */
+@keyframes cfSplashBar {
+  0% { transform: translateX(-100%); }
+  50% { transform: translateX(50%); }
+  100% { transform: translateX(250%); }
+}
